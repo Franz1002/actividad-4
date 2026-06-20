@@ -16,8 +16,9 @@ def create_app() -> Flask:
 
         db.create_all()
         from app.views.reporte_graficas import ReporteCategoriaView
-        from app.views import CategoriaView, IngredienteView
-        from app.views.receta_view import RecetaModelView
+        from app.views import CategoriaView, IngredienteView    
+        from app.views.receta_view import RecetaModelView, RecetaIngredienteView
+        from app.views.receta_ingrediente_multi_view import RecetaIngredienteMultiView
         from app.views.reportes import ReporteSimpleView
         appbuilder.add_view(
                 CategoriaView, 
@@ -30,6 +31,9 @@ def create_app() -> Flask:
             "Ingredientes", 
             icon="fa-lemon-o", 
             category="Recetas")
+        
+        appbuilder.add_view_no_menu(RecetaIngredienteView)
+        appbuilder.add_view_no_menu(RecetaIngredienteMultiView)
         
         appbuilder.add_view(
             RecetaModelView, 

@@ -1,0 +1,32 @@
+{% extends "appbuilder/general/model/show.html" %}
+
+{% block show_form %}
+<div id="Home" class="tab-pane active">
+    {{ widgets.get('show')()|safe }}
+
+    <div class="table-responsive" style="margin-top: -1px;">
+        <table class="table table-bordered" style="margin-bottom: 0;">
+            <tr>
+                <th class="col-lg-2 col-md-2 col-sm-2">Ingredientes</th>
+                <td>
+                    {% if receta.ingredientes %}
+                        <ul style="margin-bottom: 0; padding-left: 18px;">
+                        {% for ri in receta.ingredientes %}
+                            <li>{{ ri.ingrediente.nombre }} — {{ ri.cantidad }} {{ ri.ingrediente.unidad_medida }}</li>
+                        {% endfor %}
+                        </ul>
+                    {% else %}
+                        <em>Sin ingredientes registrados</em>
+                    {% endif %}
+                </td>
+            </tr>
+        </table>
+    </div>
+
+    <div style="padding: 10px;">
+        <a href="{{ url_for('RecetaIngredienteMultiView.agregar', receta_id=pk) }}" class="btn btn-primary">
+            + Agregar varios ingredientes
+        </a>
+    </div>
+</div>
+{% endblock show_form %}
